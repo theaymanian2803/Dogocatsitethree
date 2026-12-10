@@ -153,3 +153,7 @@ bun run build
 ```
 
 Then sign in, edit a product, change a page section, place a test order and confirm it appears under Orders.
+
+## Public admin demo
+
+The storefront includes **See the admin** for a read-only walkthrough of Hearth & Hound's admin. Visitors can explore the real screens; writes are refused server-side. The tour ends on the activation card, and leaving the admin or finishing the tour ends the demo session. From **Admin > Setup**, turn off the public demo before launch. Set `DEMO_TOUR=0` to disable it for the deployment. Set `DEMO_SALES_BASE` to the seller's base URL; purchase and hosting links can be overridden in **Admin > Settings**.

@@ -8,6 +8,8 @@ import {
 } from "@tanstack/react-router";
 import { ArrowLeft, LogOut } from "lucide-react";
 
+import { DemoBanner } from "@/components/admin/demo-banner";
+import { DemoSessionGuard } from "@/components/admin/demo-session-guard";
 import { OnboardingTour } from "@/components/admin/onboarding-tour";
 import { Button } from "@/components/ui/button";
 import { adminLogoutFn, adminSessionFn } from "@/lib/admin-api";
@@ -48,7 +50,7 @@ function AdminLayout() {
   async function logout() {
     await adminLogoutFn();
     await router.invalidate();
-    await navigate({ to: "/admin/login" });
+    await navigate({ to: session.user?.demo ? "/" : "/admin/login" });
   }
 
   return (
@@ -62,7 +64,7 @@ function AdminLayout() {
             </span>
           </Link>
           <span className="hidden text-[10px] font-semibold uppercase tracking-[0.1em] text-muted-foreground sm:inline">
-            {session.user?.email}
+            {session.user?.demo ? "Demo visitor" : session.user?.email}
           </span>
           <div className="ml-auto flex items-center gap-1">
             <Button
@@ -126,11 +128,13 @@ function AdminLayout() {
         </aside>
 
         <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
+          <DemoBanner demo={Boolean(session.user?.demo)} />
           <Outlet />
         </main>
       </div>
 
-      <OnboardingTour />
+      <DemoSessionGuard demo={Boolean(session.user?.demo)} />
+      <OnboardingTour demo={Boolean(session.user?.demo)} />
     </div>
   );
 }

@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Heart, LayoutDashboard, Search, ShoppingBag, User } from "lucide-react";
 
 import { WhatsAppFloat } from "@/components/site/whatsapp-order";
+import { DemoButton } from "@/components/site/demo-button";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/lib/cart";
 import { useT } from "@/lib/locale";
@@ -87,6 +88,7 @@ export function SiteHeader({
           </nav>
 
           <div className="flex items-center gap-1 sm:gap-2">
+            <DemoButton isStaff={isStaff} />
             {isStaff && (
               <Button
                 asChild
